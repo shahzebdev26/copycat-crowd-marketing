@@ -17,7 +17,7 @@ export function Faq() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-14" data-reveal="up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100 border-2 border-[#1d1340] text-xs sm:text-sm font-black text-[#1d1340] shadow-[0_2px_0_#1d1340] mb-4">
             <span>FREQUENTLY ASKED QUESTIONS</span>
           </div>
@@ -30,21 +30,27 @@ export function Faq() {
         </div>
 
         {/* FAQ Accordion List */}
-        <div className="space-y-4">
+        <div className="space-y-4" data-stagger="60">
           {FAQS.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div
                 key={faq.q}
-                className="game-card p-5 sm:p-6 transition-all cursor-pointer bg-white"
+                className="game-card p-5 sm:p-6 cursor-pointer bg-white"
                 onClick={() => toggle(idx)}
               >
-                <div className="flex items-center justify-between gap-4">
+                <div
+                  className="flex items-center justify-between gap-4"
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isOpen}
+                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(idx); } }}
+                >
                   <h3 className="font-black text-base sm:text-lg text-[#1d1340]">
                     {faq.q}
                   </h3>
                   <div
-                    className={`p-1.5 rounded-full border-2 border-[#1d1340] transition-transform ${
+                    className={`shrink-0 p-1.5 rounded-full border-2 border-[#1d1340] transition-[transform,background-color] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${
                       isOpen ? "rotate-180 bg-[#ffc93c]" : "bg-slate-100"
                     }`}
                   >
@@ -52,11 +58,14 @@ export function Faq() {
                   </div>
                 </div>
 
-                {isOpen && (
-                  <p className="mt-4 pt-4 border-t-2 border-[#1d1340]/10 text-sm sm:text-base text-[#4a3f7a] font-medium leading-relaxed">
-                    {faq.a}
-                  </p>
-                )}
+                {/* always in the HTML (good for search engines); opens with a smooth height animation */}
+                <div className={`accordion-body ${isOpen ? "open" : ""}`} aria-hidden={!isOpen}>
+                  <div>
+                    <p className="mt-4 pt-4 border-t-2 border-[#1d1340]/10 text-sm sm:text-base text-[#4a3f7a] font-medium leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

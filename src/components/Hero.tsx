@@ -1,37 +1,47 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, Trophy, Check, ArrowRight, ShieldCheck, Zap, Users, Gem } from "lucide-react";
+import { Sparkles, Check, ArrowRight, Users } from "lucide-react";
 
 const HERO_VIEWS = [
   {
-    id: "arena",
-    label: "Arena Battle",
-    tag: "7-Player Match",
-    src: "/images/screenshot-6.jpg",
-    desc: "Real-time 7-player elimination round on center stage.",
+    id: "copy",
+    label: "Copy Round",
+    tag: "Copy It!",
+    src: "/images/game/copy-round.webp",
+    desc: "Copy the leader's moves in the same order before the timer runs out.",
   },
   {
-    id: "aura",
-    label: "Aura Showroom",
-    tag: "Cosmetic Loadout",
-    src: "/images/screenshot-2.jpg",
-    desc: "Equip legendary particle auras with 360° stage inspection.",
+    id: "lobby",
+    label: "Party Lobby",
+    tag: "Up to 7 Players",
+    src: "/images/game/party-lobby.webp",
+    desc: "Share your room code with friends or fill the seats with bots.",
   },
   {
-    id: "podium",
-    label: "Winner Podium",
-    tag: "Victory Celebration",
-    src: "/images/screenshot-7.jpg",
-    desc: "Stand atop the 1st place podium and claim the trophy.",
+    id: "results",
+    label: "Match Results",
+    tag: "Most Points Wins",
+    src: "/images/game/match-results.webp",
+    desc: "Score the most points over all rounds to win the match.",
   },
 ];
 
+const AUTO_MS = 5000;
+
 export function Hero() {
   const [activeTab, setActiveTab] = useState(0);
+  const [auto, setAuto] = useState(true);
   const currentView = HERO_VIEWS[activeTab];
+
+  // Auto-advance the game views until the visitor picks one (off for reduced motion).
+  useEffect(() => {
+    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setActiveTab((i) => (i + 1) % HERO_VIEWS.length), AUTO_MS);
+    return () => clearTimeout(t);
+  }, [auto, activeTab]);
 
   return (
     <section id="top" className="relative overflow-hidden pt-28 sm:pt-36 pb-16 sm:pb-24">
@@ -46,7 +56,7 @@ export function Hero() {
           <div className="lg:col-span-7 text-center lg:text-left">
             
             {/* Top Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1d1340] shadow-[0_2px_0_#1d1340] text-xs font-black text-[#1d1340] mb-6">
+            <div className="hero-pop inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-[#1d1340] shadow-[0_2px_0_#1d1340] text-xs font-black text-[#1d1340] mb-6">
               <span className="grid size-4 place-items-center rounded-full bg-amber-400 text-[#1d1340]">
                 <Sparkles size={10} className="fill-[#1d1340]" />
               </span>
@@ -55,26 +65,26 @@ export function Hero() {
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-6xl lg:text-[4.2rem] font-black tracking-tight leading-[1.04] text-[#1d1340] mb-6">
-              Watch. Memorize.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-rose-500 to-sky-500">
+              <span className="hero-in inline-block" style={{ ["--d" as string]: "80ms" }}>Watch. Memorize.</span>{" "}
+              <span className="hero-in inline-block text-shimmer text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-rose-500 to-sky-500" style={{ ["--d" as string]: "180ms" }} data-loop>
                 Copy The Moves.
               </span>
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg lg:text-xl text-[#4a3f7a] font-medium max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            <p className="hero-in text-base sm:text-lg lg:text-xl text-[#4a3f7a] font-medium max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed" style={{ ["--d" as string]: "280ms" }}>
               Jump into a room with up to 7 players! Watch the round leader perform an action-packed string of moves, then copy the sequence in exact order before the timer runs out. One wrong move and you're out of the round. Score the most points to claim the crown.
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8">
+            <div className="hero-in flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8" style={{ ["--d" as string]: "380ms" }}>
               
               {/* Google Play Store Badge Button */}
               <a
                 href="https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="game-btn game-btn-yellow h-[60px] min-h-[60px] text-base sm:text-lg px-6 sm:px-8 rounded-2xl group shadow-[0_5px_0_#1d1340] inline-flex items-center justify-center"
+                className="game-btn game-btn-yellow btn-breathe btn-shine h-[60px] min-h-[60px] text-base sm:text-lg px-6 sm:px-8 rounded-2xl group shadow-[0_5px_0_#1d1340] inline-flex items-center justify-center"
               >
                 <svg className="w-6 h-6 fill-[#1d1340] group-hover:scale-110 transition-transform shrink-0" viewBox="0 0 24 24">
                   <path d="M3.609 1.814L13.792 12 3.61 22.186a2.038 2.038 0 0 1-.61-.926V2.74c0-.348.21-.664.61-.926zm11.396 11.397L17.5 14.62l-12.756 7.37a1.94 1.94 0 0 1-1.135.197l11.396-11.396zM18.87 13.23l2.846-1.644c.85-.49.85-1.282 0-1.772L18.87 8.17l-2.484 2.485 2.484 2.575zm-3.865-4.043L3.609 1.814a1.94 1.94 0 0 1 1.135.197L17.5 9.38l-2.495 2.407-1.396-1.396z"/>
@@ -92,15 +102,15 @@ export function Hero() {
               {/* See How It Works Button */}
               <Link
                 href="/#how-to-play"
-                className="game-btn game-btn-white h-[60px] min-h-[60px] text-base sm:text-lg px-6 sm:px-8 rounded-2xl inline-flex items-center justify-center gap-2 hover:bg-slate-50 shadow-[0_5px_0_#1d1340]"
+                className="game-btn game-btn-white group h-[60px] min-h-[60px] text-base sm:text-lg px-6 sm:px-8 rounded-2xl inline-flex items-center justify-center gap-2 hover:bg-slate-50 shadow-[0_5px_0_#1d1340]"
               >
                 <span>How to Play</span>
-                <ArrowRight size={18} className="shrink-0" />
+                <ArrowRight size={18} className="shrink-0 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
 
             {/* Trust Checks Row */}
-            <ul className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-bold text-[#4a3f7a]">
+            <ul className="hero-in flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-bold text-[#4a3f7a]" style={{ ["--d" as string]: "480ms" }}>
               <li className="inline-flex items-center gap-1.5">
                 <Check size={16} className="text-emerald-600 stroke-[3]" /> Instant Guest Play
               </li>
@@ -118,10 +128,10 @@ export function Hero() {
           </div>
 
           {/* Right Column: High-End Live Game Window Mockup */}
-          <div className="lg:col-span-5 relative mt-4 lg:mt-0">
+          <div className="hero-card lg:col-span-5 relative mt-4 lg:mt-0" style={{ ["--d" as string]: "300ms" }} data-loop>
             
             {/* Top-Right Floating Chip */}
-            <div className="absolute -top-4 -right-2 z-20 hidden sm:flex items-center gap-2 rounded-xl border-2 border-[#1d1340] bg-white py-1.5 px-3.5 text-xs font-black text-[#1d1340] shadow-[0_3px_0_#1d1340]">
+            <div className="float-soft absolute -top-4 -right-2 z-20 hidden sm:flex items-center gap-2 rounded-xl border-2 border-[#1d1340] bg-white py-1.5 px-3.5 text-xs font-black text-[#1d1340] shadow-[0_3px_0_#1d1340]">
               <Users size={14} className="text-sky-600" />
               <span>7 Players Active</span>
             </div>
@@ -149,15 +159,20 @@ export function Hero() {
               </div>
 
               {/* View Switcher Tabs Bar */}
-              <div className="grid grid-cols-3 border-b border-[#1d1340]/10 bg-slate-100/70 p-1.5 gap-1 text-xs font-black">
+              <div className="relative grid grid-cols-3 border-b border-[#1d1340]/10 bg-slate-100/70 p-1.5 gap-1 text-xs font-black" role="tablist" aria-label="Game views">
+                <span
+                  aria-hidden
+                  className="absolute top-1.5 bottom-1.5 left-1.5 rounded-lg bg-white border border-[#1d1340]/30 shadow-sm transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]"
+                  style={{ width: "calc((100% - 0.75rem - 0.5rem) / 3)", transform: `translateX(calc(${activeTab} * (100% + 0.25rem)))` }}
+                />
                 {HERO_VIEWS.map((v, idx) => (
                   <button
                     key={v.id}
-                    onClick={() => setActiveTab(idx)}
-                    className={`py-1.5 px-2 rounded-lg transition-all text-center ${
-                      activeTab === idx
-                        ? "bg-white text-[#1d1340] border border-[#1d1340]/30 shadow-sm"
-                        : "text-slate-500 hover:text-[#1d1340]"
+                    role="tab"
+                    aria-selected={activeTab === idx}
+                    onClick={() => { setAuto(false); setActiveTab(idx); }}
+                    className={`relative z-10 py-1.5 px-2 rounded-lg transition-colors text-center ${
+                      activeTab === idx ? "text-[#1d1340]" : "text-slate-500 hover:text-[#1d1340]"
                     }`}
                   >
                     {v.label}
@@ -166,19 +181,27 @@ export function Hero() {
               </div>
 
               {/* Game View Display Aspect */}
-              <div className="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
-                <Image
-                  src={currentView.src}
-                  alt={currentView.label}
-                  fill
-                  className="object-contain transition-opacity duration-300"
-                  sizes="(max-width: 1024px) 100vw, 600px"
-                  priority
-                />
+              <div className="relative aspect-[1600/739] w-full bg-slate-900 overflow-hidden">
+                {HERO_VIEWS.map((v, idx) => (
+                  <Image
+                    key={v.id}
+                    src={v.src}
+                    alt={`Copycat Crowd ${v.label.toLowerCase()} screenshot`}
+                    fill
+                    className={`object-cover transition-[opacity,transform] duration-500 ease-out ${
+                      activeTab === idx ? "opacity-100 scale-100" : "opacity-0 scale-[1.04]"
+                    }`}
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    priority={idx === 0}
+                  />
+                ))}
+                {auto && (
+                  <span key={activeTab} aria-hidden className="progress-bar absolute top-0 left-0 right-0 h-1 bg-amber-400/90 z-10" style={{ ["--dur" as string]: `${AUTO_MS}ms` }} />
+                )}
 
                 {/* Bottom Overlay Label */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between p-2.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-white">
-                  <div>
+                  <div key={currentView.id} className="anim-ticker">
                     <span className="text-[10px] font-black tracking-wider uppercase text-amber-300 block">
                       {currentView.tag}
                     </span>
@@ -189,27 +212,6 @@ export function Hero() {
                 </div>
               </div>
 
-            </div>
-
-            {/* Bottom-Left Floating Lead Card */}
-            <div className="absolute -bottom-6 -left-3 sm:-bottom-8 sm:-left-4 z-20 rounded-2xl border-2 border-[#1d1340] bg-white p-3 sm:p-4 shadow-[0_5px_0_#1d1340] max-w-[240px] sm:max-w-[270px]">
-              <div className="flex items-center gap-2 mb-1">
-                <div className="p-1.5 rounded-lg bg-amber-100 border border-[#1d1340]/20 text-amber-800">
-                  <Trophy size={16} />
-                </div>
-                <div>
-                  <div className="text-[10px] font-black uppercase text-slate-400">
-                    Leaderboard
-                  </div>
-                  <div className="text-xs font-black text-[#1d1340]">
-                    Current Leader: You
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center justify-between text-[11px] font-bold text-[#4a3f7a] pt-1.5 border-t border-slate-100">
-                <span className="text-emerald-700 font-black">Streak: 4x Perfect</span>
-                <span>+150 Coins</span>
-              </div>
             </div>
 
           </div>

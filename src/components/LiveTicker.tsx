@@ -32,7 +32,7 @@ export function LiveTicker() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2 transition-all duration-300">
+        <div key={index} className="anim-ticker flex items-center gap-2 min-w-0">
           {current.icon}
           <span className="truncate max-w-[260px] sm:max-w-none text-slate-200">
             {current.text}

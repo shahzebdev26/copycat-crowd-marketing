@@ -4,6 +4,8 @@ import { SITE_URL, PLAY_URL } from "@/lib/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { GameBackground } from "@/components/GameBackground";
+import { MotionRoot } from "@/components/anim/MotionRoot";
+import { MOTION_BOOT } from "@/lib/motion";
 
 
 const TITLE = "Copycat Crowd: Copy the Leader | Free 3D Multiplayer Party Game";
@@ -86,10 +88,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+      </head>
       <body className="antialiased min-h-screen flex flex-col justify-between relative">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <GameBackground />
+        <MotionRoot />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />

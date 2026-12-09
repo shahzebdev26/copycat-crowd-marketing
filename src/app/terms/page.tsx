@@ -15,7 +15,7 @@ export default function TermsPage() {
           TERMS & PLAYER CONDUCT
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-[#1d1340] mb-2">
+        <h1 className="hero-in text-3xl sm:text-5xl font-black tracking-tight text-[#1d1340] mb-2">
           Terms of Service
         </h1>
         
