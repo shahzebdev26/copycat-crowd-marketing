@@ -3,32 +3,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-const FAQS = [
-  {
-    q: "How do moves work in Copycat Crowd?",
-    a: "Each round, one player is chosen as the leader and performs an action sequence of moves (e.g. Jump, Spin, Crouch, Wave, Punch, Kick). Once the sequence is complete, all other players must repeat the exact moves in order within a 0.8-second reflex window. Miss one move, and you are eliminated from that round!",
-  },
-  {
-    q: "What are Move Packs and how do they work?",
-    a: "Move Packs expand the types of moves available during matches. The Classic Pack includes 6 standard moves (Jump, Spin, Crouch, Wave, Lean Left & Right). VIP room hosts can select alternative packs like Martial Arts (High Kick, Heavy Punch, Shield Guard) or Rock-Paper-Scissors to test faster pattern recognition with +50% coin bonuses for all players.",
-  },
-  {
-    q: "How does the Community Market work?",
-    a: "The Community Market is an in-game shop where players can find, buy, or list spare cosmetic items like toppers, auras, and move packs using Crystals. It lets you customize your look and pick up cool items from the community.",
-  },
-  {
-    q: "Is Copycat Crowd pay-to-win?",
-    a: "No! All items in Copycat Crowd are purely cosmetic (auras, toppers, skins, titles) or grant coin bonuses. Match victories depend entirely on your memory recall speed, reflex timing, and focus.",
-  },
-  {
-    q: "What happens if an opponent disconnects in a 1v1 match?",
-    a: "Copycat Crowd features fair-play sudden death logic: if only two players remain and your opponent disconnects or leaves the game, you are immediately awarded the victory, victory rewards, and Hall of Fame win credits.",
-  },
-  {
-    q: "Do I need to create an account to play?",
-    a: "No! Copycat Crowd supports instant guest play. Your stats, unlocked items, and coin balance are automatically saved to your device. You can optionally link Google Sign-In at any time to sync progress across multiple devices.",
-  },
-];
+import { FAQS } from "./faqData";
 
 export function Faq() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);

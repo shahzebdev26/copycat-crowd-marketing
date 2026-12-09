@@ -1,22 +1,83 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SITE_URL, PLAY_URL } from "@/lib/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { GameBackground } from "@/components/GameBackground";
 
+
+const TITLE = "Copycat Crowd: Copy the Leader | Free 3D Multiplayer Party Game";
+const DESCRIPTION =
+  "Copycat Crowd is a free 3D party game for Android: watch the leader's moves, copy them fast and outscore up to 6 friends. Collect heroes, open crates and play in private rooms.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://copycatcrowd.com"),
-  title: "Copycat Crowd - Real-Time 7-Player Memory Move Battle",
-  description: "Copy the moves and outsmart the crowd in Copycat Crowd! Fast-paced 7-player party battles, customizable toppers and auras, and exciting memory move challenges on Android.",
-  icons: {
-    icon: "/images/app-icon.png",
-    apple: "/images/app-icon.png",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: "%s | Copycat Crowd" },
+  description: DESCRIPTION,
+  applicationName: "Copycat Crowd",
+  keywords: [
+    "Copycat Crowd", "copycat game", "copy the leader game", "party game", "multiplayer party game",
+    "memory game", "simon says game", "games to play with friends", "3D party game", "Android party game",
+  ],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Copycat Crowd - Real-Time 7-Player Memory Move Battle",
-    description: "The high-energy party battle where copycats battle for the crown. Real-time 7-player matchmaking, custom move packs, and Community Market customization.",
-    images: [{ url: "/images/feature-graphic.png", width: 1024, height: 500 }],
+    type: "website",
+    url: SITE_URL,
+    siteName: "Copycat Crowd",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: "/images/feature-graphic.png", width: 1024, height: 500, alt: "Copycat Crowd heroes on stage" }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/images/feature-graphic.png"],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  other: { "google-play-app": "app-id=com.hasan.copycatcrowd" },
+};
+
+// Structured data: tells Google (and AI search engines) exactly what this site is about.
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Copycat Crowd",
+      alternateName: ["Copycat Crowd game", "Copycat Crowd: Copy the Leader"],
+      publisher: { "@id": `${SITE_URL}/#org` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: "TechSparks",
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.png`,
+      email: "techsparks.co@gmail.com",
+    },
+    {
+      "@type": ["VideoGame", "MobileApplication"],
+      "@id": `${SITE_URL}/#game`,
+      name: "Copycat Crowd",
+      url: SITE_URL,
+      description: DESCRIPTION,
+      image: `${SITE_URL}/images/feature-graphic.png`,
+      applicationCategory: "GameApplication",
+      operatingSystem: "Android",
+      genre: ["Party", "Casual", "Memory"],
+      gamePlatform: "Android",
+      playMode: ["MultiPlayer"],
+      numberOfPlayers: { "@type": "QuantitativeValue", minValue: 1, maxValue: 7 },
+      installUrl: PLAY_URL,
+      downloadUrl: PLAY_URL,
+      sameAs: [PLAY_URL],
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+      publisher: { "@id": `${SITE_URL}/#org` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -27,6 +88,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="antialiased min-h-screen flex flex-col justify-between relative">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
         <GameBackground />
         <Nav />
         <main className="flex-1">{children}</main>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Copycat Crowd",
+  alternates: { canonical: "/privacy" },
+  title: "Privacy Policy",
   description: "Official Privacy Policy for Copycat Crowd. Explains how player data is collected, stored, and protected.",
 };
 

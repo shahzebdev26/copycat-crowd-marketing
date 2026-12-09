@@ -63,7 +63,7 @@ export function Hero() {
 
             {/* Description */}
             <p className="text-base sm:text-lg lg:text-xl text-[#4a3f7a] font-medium max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-              Step onto the center podium with up to 7 players worldwide! Watch the round leader execute an action-packed string of moves, then copy the sequence in exact order within the 0.8s reaction window. Outlast the crowd to claim the crown.
+              Jump into a room with up to 7 players! Watch the round leader perform an action-packed string of moves, then copy the sequence in exact order before the timer runs out. One wrong move and you're out of the round. Score the most points to claim the crown.
             </p>
 
             {/* Action Buttons */}
@@ -144,7 +144,7 @@ export function Hero() {
                 </div>
 
                 <div className="text-[11px] font-black text-slate-400">
-                  0.8s
+                  6.4s
                 </div>
               </div>
 
