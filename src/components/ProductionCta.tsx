@@ -25,7 +25,7 @@ export function ProductionCta() {
             </div>
 
             <span className="inline-block px-4 py-1 rounded-full bg-white border-2 border-[#1d1340] text-xs font-black uppercase tracking-wider text-[#1d1340] shadow-[0_2px_0_#1d1340] mb-4">
-              OFFICIAL PRODUCTION RELEASE · V1.0.1
+              NOW ON GOOGLE PLAY · V1.0.4
             </span>
 
             <h2 className="text-3xl sm:text-5xl font-black text-[#1d1340] tracking-tight mb-4">

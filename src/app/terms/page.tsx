@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - Copycat Crowd",
+  alternates: { canonical: "/terms" },
+  title: "Terms of Service",
   description: "Terms of Service for Copycat Crowd. Rules of fair play, virtual currency, and account conduct.",
 };
 

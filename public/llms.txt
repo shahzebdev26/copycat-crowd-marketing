@@ -1,0 +1,22 @@
+# Copycat Crowd
+
+> Copycat Crowd is a free 3D multiplayer party game for Android by TechSparks. One player is the Leader and records a sequence of moves; the other players watch the replay and copy the moves in the same order before time runs out. Up to 7 players per room. The player with the most points at the end of the match wins.
+
+## Key facts
+- Platform: Android (Google Play): https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd
+- Price: free to play; optional Crystal packs and a VIP monthly subscription
+- Players: up to 7 per room (you + 6 friends); private rooms with a room code, public rooms, bots fill empty seats
+- Gameplay: watch the Leader's moves (jump, spin, crouch, wave, lean, and more), then copy them in order. Copy time is 2.5 seconds plus 1.3 seconds per move. A wrong move knocks you out of the round.
+- Collection: 15 heroes (Ranger, Knight, Wizard, Valkyrie, Ninja, Pharaoh, Samurai, Viking and more), charms, toppers, titles and auras; crates with Common, Rare, Epic, Legendary and Arcane items
+- Move Packs: Classic moves plus themed packs such as Rock-Paper-Scissors and martial arts
+- Community Market: players trade cosmetic items for Crystals
+- VIP: 10 Crystals a day, double match coins, a free Neon Crate every week, Premium rooms (+50% coins for everyone inside, custom Move Packs, longer sequences)
+- Not pay-to-win: items are cosmetic or give small coin bonuses
+- Accounts: play instantly as a guest; save progress with email and password
+- Contact: techsparks.co@gmail.com
+
+## Pages
+- [Home](https://copycat-crowd.techsparks.co/): overview, how to play, features, screenshots, FAQ
+- [Redeem codes](https://copycat-crowd.techsparks.co/codes): active promo codes for free Crystals and coins
+- [Privacy policy](https://copycat-crowd.techsparks.co/privacy)
+- [Terms of service](https://copycat-crowd.techsparks.co/terms)

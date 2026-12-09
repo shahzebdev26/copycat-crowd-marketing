@@ -28,7 +28,7 @@ export function LiveTicker() {
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-[10px] tracking-wider uppercase font-black text-amber-400">
-            Live Arena:
+            Highlights:
           </span>
         </div>
 
