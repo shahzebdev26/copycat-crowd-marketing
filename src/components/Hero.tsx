@@ -199,16 +199,17 @@ export function Hero() {
                   <span key={activeTab} aria-hidden className="progress-bar absolute top-0 left-0 right-0 h-1 bg-amber-400/90 z-10" style={{ ["--dur" as string]: `${AUTO_MS}ms` }} />
                 )}
 
-                {/* Bottom Overlay Label */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between p-2.5 rounded-xl bg-black/75 backdrop-blur-md border border-white/15 text-white">
-                  <div key={currentView.id} className="anim-ticker">
-                    <span className="text-[10px] font-black tracking-wider uppercase text-amber-300 block">
-                      {currentView.tag}
-                    </span>
-                    <span className="text-xs font-bold text-slate-200">
-                      {currentView.desc}
-                    </span>
-                  </div>
+              </div>
+
+              {/* Caption strip, below the screenshot so it never covers the game */}
+              <div className="flex items-center gap-3 px-3.5 py-2.5 bg-[#1d1340] text-white border-t-2 border-[#1d1340] min-h-[58px]">
+                <div key={currentView.id} className="anim-ticker min-w-0">
+                  <span className="text-[10px] font-black tracking-wider uppercase text-amber-300 block">
+                    {currentView.tag}
+                  </span>
+                  <span className="text-xs font-bold text-slate-200 block leading-snug">
+                    {currentView.desc}
+                  </span>
                 </div>
               </div>
 
