@@ -33,7 +33,7 @@ export function Features() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-16" data-reveal="up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border-2 border-[#1d1340] text-xs sm:text-sm font-black text-[#1d1340] shadow-[0_2px_0_#1d1340] mb-4">
             <Sparkles className="w-4 h-4 text-purple-600" />
             <span>DESIGNED FOR MAXIMUM FUN</span>
@@ -47,15 +47,15 @@ export function Features() {
         </div>
 
         {/* Feature Cards Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-8" data-stagger="110">
           {features.map((f) => (
             <div
               key={f.title}
-              className="game-card p-6 sm:p-8 flex flex-col justify-between"
+              className="game-card lift-card group p-6 sm:p-8 flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="p-3 rounded-2xl bg-slate-50 border-2 border-[#1d1340] shadow-[0_3px_0_#1d1340]">
+                  <div className="group-hover-wiggle p-3 rounded-2xl bg-slate-50 border-2 border-[#1d1340] shadow-[0_3px_0_#1d1340]">
                     {f.icon}
                   </div>
                   <span className="px-3 py-1 rounded-full bg-slate-100 border border-[#1d1340]/20 text-[10px] font-black tracking-wider text-[#1d1340]">

@@ -6,7 +6,16 @@ export function ProductionCta() {
     <section className="py-20 relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="game-card p-8 sm:p-12 bg-gradient-to-br from-[#ffc93c] via-[#ffe082] to-[#fff3d6] text-center relative overflow-hidden">
+        <div className="game-card p-8 sm:p-12 bg-gradient-to-br from-[#ffc93c] via-[#ffe082] to-[#fff3d6] text-center relative overflow-hidden" data-reveal="pop" data-loop>
+          {/* twinkling sparkles */}
+          {[
+            ["8%", "18%", "0ms", 18], ["88%", "22%", "700ms", 14], ["14%", "78%", "1300ms", 12],
+            ["82%", "72%", "400ms", 20], ["50%", "8%", "1900ms", 10],
+          ].map(([l, t, d, size], i) => (
+            <svg key={i} aria-hidden viewBox="0 0 24 24" className="sparkle absolute pointer-events-none fill-white drop-shadow" style={{ left: l as string, top: t as string, width: size as number, height: size as number, ["--d" as string]: d as string }}>
+              <path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" />
+            </svg>
+          ))}
           
           {/* Subtle Decorative Elements */}
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/20 rounded-full blur-2xl pointer-events-none"></div>
@@ -14,7 +23,7 @@ export function ProductionCta() {
           <div className="max-w-2xl mx-auto">
             
             {/* Mascot Icon */}
-            <div className="relative w-20 h-20 mx-auto mb-6 rounded-2xl overflow-hidden border-[3px] border-[#1d1340] shadow-[0_4px_0_#1d1340]">
+            <div className="float-soft relative w-20 h-20 mx-auto mb-6 rounded-2xl overflow-hidden border-[3px] border-[#1d1340] shadow-[0_4px_0_#1d1340]">
               <Image
                 src="/images/app-icon.png"
                 alt="Copycat Crowd Icon"
@@ -42,7 +51,7 @@ export function ProductionCta() {
                 href="https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="game-btn game-btn-teal text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-[0_6px_0_#1d1340] hover:-translate-y-1 transition-all group w-full sm:w-auto"
+                className="game-btn game-btn-teal btn-breathe btn-shine text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-[0_6px_0_#1d1340] group w-full sm:w-auto"
               >
                 <svg className="w-7 h-7 fill-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
                   <path d="M3.609 1.814L13.792 12 3.61 22.186a2.038 2.038 0 0 1-.61-.926V2.74c0-.348.21-.664.61-.926zm11.396 11.397L17.5 14.62l-12.756 7.37a1.94 1.94 0 0 1-1.135.197l11.396-11.396zM18.87 13.23l2.846-1.644c.85-.49.85-1.282 0-1.772L18.87 8.17l-2.484 2.485 2.484 2.575zm-3.865-4.043L3.609 1.814a1.94 1.94 0 0 1 1.135.197L17.5 9.38l-2.495 2.407-1.396-1.396z"/>

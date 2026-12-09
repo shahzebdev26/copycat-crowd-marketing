@@ -86,7 +86,7 @@ export function ReflexChallenge() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-12" data-reveal="up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ffc93c] border-2 border-[#1d1340] text-xs sm:text-sm font-black text-[#1d1340] shadow-[0_2px_0_#1d1340] mb-4">
             <Zap className="w-4 h-4 text-amber-900 fill-amber-500" />
             <span>INTERACTIVE MINI-GAME</span>
@@ -100,7 +100,7 @@ export function ReflexChallenge() {
         </div>
 
         {/* The Mini-Game Interactive Card */}
-        <div className="game-card p-6 sm:p-10 bg-white relative max-w-3xl mx-auto shadow-2xl">
+        <div className="game-card p-6 sm:p-10 bg-white relative max-w-3xl mx-auto shadow-2xl" data-reveal="pop">
           
           {/* Top Game Bar: Streaks & Coins */}
           <div className="flex items-center justify-between pb-4 border-b-2 border-[#1d1340]/10 mb-6">
@@ -114,7 +114,12 @@ export function ReflexChallenge() {
           </div>
 
           {/* Center Arena Status Display */}
-          <div className="mb-8 text-center min-h-[160px] flex flex-col items-center justify-center rounded-2xl bg-slate-50 border-2 border-[#1d1340]/20 p-6 relative overflow-hidden">
+          <div
+            key={gameState === "failed" ? "failed" : "arena"}
+            className={`mb-8 text-center min-h-[160px] flex flex-col items-center justify-center rounded-2xl border-2 p-6 relative overflow-hidden transition-colors duration-300 ${
+              gameState === "failed" ? "anim-shake bg-rose-50 border-rose-300" : gameState === "won" ? "bg-emerald-50 border-emerald-300" : "bg-slate-50 border-[#1d1340]/20"
+            }`}
+          >
             
             {gameState === "idle" && (
               <div className="flex flex-col items-center">
@@ -145,7 +150,7 @@ export function ReflexChallenge() {
                         key={idx}
                         className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border-2 flex flex-col items-center justify-center transition-all ${
                           isActive
-                            ? `${move.color} border-[#1d1340] scale-110 shadow-[0_4px_0_#1d1340] animate-bounce`
+                            ? `${move.color} border-[#1d1340] shadow-[0_4px_0_#1d1340] anim-pop`
                             : "bg-white border-slate-200 text-slate-300"
                         }`}
                       >
@@ -166,8 +171,8 @@ export function ReflexChallenge() {
                 <div className="flex items-center justify-center gap-2 mb-2">
                   {sequence.map((_, idx) => (
                     <div
-                      key={idx}
-                      className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-black transition-all ${
+                      key={`${idx}-${idx < playerInput.length}`}
+                      className={`w-7 h-7 rounded-full border-2 flex items-center justify-center text-xs font-black transition-all ${idx < playerInput.length ? "anim-pop " : ""}${
                         idx < playerInput.length
                           ? "bg-emerald-400 border-[#1d1340] text-white"
                           : "bg-slate-200 border-slate-300 text-slate-400"
@@ -185,7 +190,7 @@ export function ReflexChallenge() {
 
             {gameState === "won" && (
               <div className="flex flex-col items-center">
-                <span className="text-xl font-black text-emerald-600 mb-1">
+                <span className="anim-pop text-xl font-black text-emerald-600 mb-1">
                   Perfect Copy! Round Complete!
                 </span>
                 <span className="text-xs font-bold text-[#4a3f7a] mb-4">
@@ -202,7 +207,7 @@ export function ReflexChallenge() {
 
             {gameState === "failed" && (
               <div className="flex flex-col items-center">
-                <span className="text-xl font-black text-rose-600 mb-1">
+                <span className="anim-pop text-xl font-black text-rose-600 mb-1">
                   Missed The Move!
                 </span>
                 <span className="text-xs font-bold text-slate-500 mb-4">

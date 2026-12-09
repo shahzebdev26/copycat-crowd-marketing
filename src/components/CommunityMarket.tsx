@@ -134,7 +134,7 @@ export function CommunityMarket() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-14" data-reveal="up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-200 border-2 border-[#1d1340] text-xs sm:text-sm font-black text-[#1d1340] shadow-[0_2px_0_#1d1340] mb-4">
             <Gem className="w-4 h-4 text-cyan-800" />
             <span>IN-GAME COMMUNITY MARKET</span>
@@ -148,7 +148,7 @@ export function CommunityMarket() {
         </div>
 
         {/* In-Game Styled Market Container */}
-        <div className="game-card p-4 sm:p-6 lg:p-8 bg-white max-w-6xl mx-auto">
+        <div className="game-card p-4 sm:p-6 lg:p-8 bg-white max-w-6xl mx-auto" data-reveal="zoom">
           
           {/* Market Window Top Header Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-2 border-[#1d1340]/15 mb-6">
@@ -237,13 +237,13 @@ export function CommunityMarket() {
           </div>
 
           {/* Listings Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" data-stagger="60">
             {filteredItems.map((item) => {
               const rarityStyle = RARITY_COLORS[item.rarity];
               return (
                 <div
                   key={item.id}
-                  className="game-card-flat p-4 flex flex-col justify-between hover:border-[#ff5d8f] transition-all group"
+                  className="game-card-flat lift-card p-4 flex flex-col justify-between hover:border-[#ff5d8f] group"
                 >
                   <div>
                     {/* Item Icon Preview Box */}

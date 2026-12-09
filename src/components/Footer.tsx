@@ -6,11 +6,11 @@ export function Footer() {
     <footer className="bg-white border-t-[3.5px] border-[#1d1340] pt-12 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b-2 border-[#1d1340]/10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b-2 border-[#1d1340]/10" data-reveal="up">
           
           {/* Logo & Info */}
           <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden border-2 border-[#1d1340] shadow-[0_2px_0_#1d1340]">
+            <div className="hover-wiggle relative w-10 h-10 rounded-xl overflow-hidden border-2 border-[#1d1340] shadow-[0_2px_0_#1d1340]">
               <Image
                 src="/images/app-icon.png"
                 alt="Copycat Crowd"
@@ -31,8 +31,8 @@ export function Footer() {
 
           {/* Quick Legal Links */}
           <div className="flex flex-wrap items-center gap-6 font-bold text-sm text-[#1d1340]">
-            <Link href="/codes" className="hover:text-[#ff5d8f] transition-colors flex items-center gap-1 text-[#b45309]">
-              <span>🎁</span> Redeem Codes
+            <Link href="/codes" className="group hover:text-[#ff5d8f] transition-colors flex items-center gap-1 text-[#b45309]">
+              <span className="inline-block group-hover-wiggle">🎁</span> Redeem Codes
             </Link>
             <Link href="/privacy" className="hover:text-[#ff5d8f] transition-colors">
               Privacy Policy

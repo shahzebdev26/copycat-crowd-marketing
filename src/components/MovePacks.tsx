@@ -41,7 +41,7 @@ export function MovePacks() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-16" data-reveal="up">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff5d8f] text-white border-2 border-[#1d1340] text-xs sm:text-sm font-black shadow-[0_2px_0_#1d1340] mb-4">
             <Sparkles className="w-4 h-4 text-white" />
             <span>EXPAND YOUR MOVE SET</span>
@@ -55,11 +55,11 @@ export function MovePacks() {
         </div>
 
         {/* Packs Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger="90">
           {packs.map((p) => (
             <div
               key={p.id}
-              className="game-card p-6 flex flex-col justify-between"
+              className="game-card lift-card group p-6 flex flex-col justify-between"
             >
               <div>
                 <span className={`inline-block px-3 py-1 rounded-full border text-[10px] font-black tracking-wider uppercase mb-3 ${p.badgeColor}`}>
@@ -75,7 +75,7 @@ export function MovePacks() {
                 </p>
 
                 {/* Move Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
+                <div className="flex flex-wrap gap-1.5 mb-4 group-hover-hop">
                   {p.moves.map((m) => (
                     <span
                       key={m}

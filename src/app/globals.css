@@ -219,3 +219,112 @@ body {
   border: 2px solid var(--ink);
   border-radius: 10px;
 }
+
+/* =========================================================
+   Motion system (scroll reveal, game-style juice)
+   - Content is only hidden when <html> has .js-anim, which the inline head script adds
+     (and removes again if MotionRoot never starts), so crawlers / no-JS see everything.
+   - Everything is off for prefers-reduced-motion.
+   - Only transform / opacity are animated.
+   ========================================================= */
+:root {
+  --ease-pop: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* --- scroll reveal: data-reveal="up|pop|left|right|fade|zoom", data-stagger="<ms>" on a parent ---
+   Hidden state is opacity only; the entrance is a one-shot keyframe animation with fill "backwards",
+   so once it has played nothing is left behind (hover transforms on cards keep working). */
+.js-anim [data-reveal]:not(.is-in),
+.js-anim [data-stagger]:not(.is-in) > * { opacity: 0; }
+@keyframes cc-in-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes cc-in-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes cc-in-zoom { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes cc-in-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@keyframes cc-in-right { from { opacity: 0; transform: translateX(36px) rotate(2deg); } to { opacity: 1; transform: none; } }
+.js-anim [data-reveal].is-in,
+.js-anim [data-stagger].is-in > * {
+  animation: var(--reveal, cc-in-up) .7s var(--ease-pop) backwards;
+  animation-delay: calc(var(--d, 0ms) + var(--i, 0) * var(--stagger, 80ms));
+}
+[data-reveal="pop"] { --reveal: cc-in-pop; }
+[data-reveal="zoom"] { --reveal: cc-in-zoom; }
+[data-reveal="left"] { --reveal: cc-in-left; }
+[data-reveal="right"] { --reveal: cc-in-right; }
+[data-reveal="fade"] { --reveal: cc-fade; }
+
+/* --- keyframes --- */
+@keyframes cc-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes cc-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes cc-slide-in { from { opacity: 0; transform: translateX(48px) rotate(3deg); } to { opacity: 1; transform: none; } }
+@keyframes cc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cc-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@keyframes cc-shine { 0%, 70% { transform: translateX(-120%) skewX(-20deg); } 100% { transform: translateX(220%) skewX(-20deg); } }
+@keyframes cc-float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
+@keyframes cc-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes cc-shake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes cc-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+@keyframes cc-gradient { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes cc-ticker { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes cc-twinkle { 0%, 100% { opacity: .2; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes cc-lightbox { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes cc-drop { from { opacity: 0; transform: translateY(-12px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes cc-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero load sequence (pure CSS, runs once; fill-mode backwards = visible if CSS animations are off) */
+  .hero-in { animation: cc-rise .7s var(--ease-pop) backwards; animation-delay: var(--d, 0ms); }
+  .hero-pop { animation: cc-pop .6s var(--ease-pop) backwards; animation-delay: var(--d, 0ms); }
+  .hero-card { animation: cc-slide-in .8s var(--ease-pop) backwards; animation-delay: var(--d, 0ms); }
+  .text-shimmer { background-size: 200% 200%; animation: cc-gradient 6s ease-in-out infinite; }
+
+  /* Play buttons: breathing + shine sweep */
+  .btn-breathe { animation: cc-breathe 2.4s ease-in-out infinite; }
+  .btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-shine::after {
+    content: ""; position: absolute; inset: -2px auto -2px 0; width: 40%; pointer-events: none; z-index: 1;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+    animation: cc-shine 4s ease-in-out infinite;
+  }
+  .btn-breathe:hover, .btn-breathe:active { animation-play-state: paused; }
+
+  .float-soft { animation: cc-float 4s ease-in-out infinite; }
+  .float-soft-slow { animation: cc-float 5.5s ease-in-out infinite; animation-delay: -2s; }
+  .hover-wiggle:hover { animation: cc-wiggle .45s ease-in-out; }
+  .hover-hop:hover { animation: cc-hop .4s ease-out; }
+  .group:hover .group-hover-hop { animation: cc-hop .45s ease-out; }
+  .group:hover .group-hover-wiggle { animation: cc-wiggle .5s ease-in-out; }
+  .anim-pop { animation: cc-pop .45s var(--ease-pop) both; }
+  .anim-shake { animation: cc-shake .4s ease-in-out; }
+  .anim-fade { animation: cc-fade .35s ease-out both; }
+  .anim-ticker { animation: cc-ticker .45s var(--ease-pop) both; }
+  .anim-lightbox { animation: cc-lightbox .3s var(--ease-pop) both; }
+  .anim-drop { animation: cc-drop .25s var(--ease-out) both; }
+  .anim-drop > * { animation: cc-ticker .35s var(--ease-pop) backwards; }
+  .anim-drop > :nth-child(2) { animation-delay: 45ms; } .anim-drop > :nth-child(3) { animation-delay: 90ms; }
+  .anim-drop > :nth-child(4) { animation-delay: 135ms; } .anim-drop > :nth-child(5) { animation-delay: 180ms; }
+  .anim-drop > :nth-child(6) { animation-delay: 225ms; } .anim-drop > :nth-child(7) { animation-delay: 270ms; }
+  .sparkle { animation: cc-twinkle 2.6s ease-in-out infinite; animation-delay: var(--d, 0ms); }
+  .progress-bar { transform-origin: left; animation: cc-progress var(--dur, 5s) linear both; }
+
+  /* cards lift a little more on hover, icons hop */
+  .lift-card { transition: transform .25s var(--ease-pop), box-shadow .25s ease; }
+  .lift-card:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 14px 0 var(--ink); }
+}
+
+/* FAQ / accordion: animate rows from 0fr to 1fr instead of height */
+.accordion-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease-out); }
+.accordion-body > * { overflow: hidden; }
+.accordion-body.open { grid-template-rows: 1fr; }
+
+/* nav shrinks a little once the page is scrolled */
+.nav-bar { transition: transform .3s var(--ease-out), box-shadow .3s ease; transform-origin: top center; }
+.scrolled .nav-bar { transform: scale(.97); box-shadow: 0 6px 0 var(--ink), 0 12px 30px rgba(29,19,64,.18); }
+
+/* pause every loop while the tab is hidden or an element is off-screen */
+.cc-paused *, [data-loop].off-screen, [data-loop].off-screen * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js-anim [data-reveal], .js-anim [data-stagger] > * { opacity: 1 !important; }
+}
