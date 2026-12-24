@@ -225,7 +225,7 @@ export default function PrivacyPage() {
                   </div>
                 </div>
                 <div className="mt-2 pt-2 border-t border-amber-200/60 text-[11px] text-slate-500 font-medium">
-                  All associated data is permanently purged from our servers within 14 business days. To protect players against data loss, we keep encrypted nightly backups of the game database for up to 7 days; a deleted account disappears from these backups automatically once they expire. After that, no personal data is retained.
+                  All associated data is permanently purged from our servers within 7 business days. To protect players against data loss, we keep encrypted nightly backups of the game database for up to 7 days; a deleted account disappears from these backups automatically once they expire. After that, no personal data is retained.
                 </div>
               </div>
             </div>
