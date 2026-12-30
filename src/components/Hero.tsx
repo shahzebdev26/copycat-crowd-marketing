@@ -130,7 +130,7 @@ export function Hero() {
             {/* Top-Right Floating Chip */}
             <div className="float-soft absolute -top-4 -right-2 z-20 hidden sm:flex items-center gap-2 rounded-xl border-2 border-[#1d1340] bg-white py-1.5 px-3.5 text-xs font-black text-[#1d1340] shadow-[0_3px_0_#1d1340]">
               <Users size={14} className="text-sky-600" />
-              <span>7 Players Active</span>
+              <span>Up to 7 Players</span>
             </div>
 
             {/* Main Window Frame Container */}
