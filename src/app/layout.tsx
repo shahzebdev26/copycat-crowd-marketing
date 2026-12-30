@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { SITE_URL, PLAY_URL } from "@/lib/site";
+import { SITE_URL, PLAY_URL, ON_PLAY_STORE } from "@/lib/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { GameBackground } from "@/components/GameBackground";
@@ -10,7 +10,7 @@ import { MOTION_BOOT } from "@/lib/motion";
 
 const TITLE = "Copycat Crowd: Copy the Leader | Free 3D Multiplayer Party Game";
 const DESCRIPTION =
-  "Copycat Crowd is a free 3D party game for Android: watch the leader's moves, copy them fast and outscore up to 6 friends. Collect heroes, open crates and play in private rooms.";
+  `Copycat Crowd is a free 3D party game ${ON_PLAY_STORE ? "for" : "coming soon to"} Android: watch the leader's moves, copy them fast and outscore up to 6 friends. Collect heroes, open crates and play in private rooms.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     images: ["/images/feature-graphic.png"],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
-  other: { "google-play-app": "app-id=com.hasan.copycatcrowd" },
+  ...(ON_PLAY_STORE && { other: { "google-play-app": "app-id=com.hasan.copycatcrowd" } }),
 };
 
 // Structured data: tells Google (and AI search engines) exactly what this site is about.
@@ -73,10 +73,12 @@ const JSON_LD = {
       gamePlatform: "Android",
       playMode: ["MultiPlayer"],
       numberOfPlayers: { "@type": "QuantitativeValue", minValue: 1, maxValue: 7 },
-      installUrl: PLAY_URL,
-      downloadUrl: PLAY_URL,
-      sameAs: [PLAY_URL],
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+      ...(ON_PLAY_STORE && {
+        installUrl: PLAY_URL,
+        downloadUrl: PLAY_URL,
+        sameAs: [PLAY_URL],
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
+      }),
       publisher: { "@id": `${SITE_URL}/#org` },
     },
   ],

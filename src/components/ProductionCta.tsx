@@ -1,3 +1,5 @@
+import { PlayLink } from "@/components/PlayLink";
+import { ON_PLAY_STORE } from "@/lib/site";
 import Image from "next/image";
 import { Check, ShieldCheck, Zap } from "lucide-react";
 
@@ -34,7 +36,7 @@ export function ProductionCta() {
             </div>
 
             <span className="inline-block px-4 py-1 rounded-full bg-white border-2 border-[#1d1340] text-xs font-black uppercase tracking-wider text-[#1d1340] shadow-[0_2px_0_#1d1340] mb-4">
-              NOW ON GOOGLE PLAY · V1.0.4
+              {ON_PLAY_STORE ? "NOW ON GOOGLE PLAY" : "COMING SOON TO GOOGLE PLAY"}
             </span>
 
             <h2 className="text-3xl sm:text-5xl font-black text-[#1d1340] tracking-tight mb-4">
@@ -42,29 +44,26 @@ export function ProductionCta() {
             </h2>
 
             <p className="text-base sm:text-lg text-[#1d1340] font-bold mb-8 leading-relaxed">
-              Download Copycat Crowd on Google Play and start copying moves, climbing the leaderboards, and collecting rare cosmetic auras today!
+              {ON_PLAY_STORE
+                ? "Download Copycat Crowd on Google Play and start copying moves, climbing the leaderboards, and collecting rare cosmetic auras today!"
+                : "Copycat Crowd is being tested on Android now. Copy moves, climb the leaderboards and collect rare cosmetic auras as soon as it opens on Google Play."}
             </p>
 
             {/* Big Google Play Download Button */}
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="game-btn game-btn-teal btn-breathe btn-shine text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-[0_6px_0_#1d1340] group w-full sm:w-auto"
-              >
+              <PlayLink className="game-btn game-btn-teal btn-breathe btn-shine text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-[0_6px_0_#1d1340] group w-full sm:w-auto">
                 <svg className="w-7 h-7 fill-white group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
                   <path d="M3.609 1.814L13.792 12 3.61 22.186a2.038 2.038 0 0 1-.61-.926V2.74c0-.348.21-.664.61-.926zm11.396 11.397L17.5 14.62l-12.756 7.37a1.94 1.94 0 0 1-1.135.197l11.396-11.396zM18.87 13.23l2.846-1.644c.85-.49.85-1.282 0-1.772L18.87 8.17l-2.484 2.485 2.484 2.575zm-3.865-4.043L3.609 1.814a1.94 1.94 0 0 1 1.135.197L17.5 9.38l-2.495 2.407-1.396-1.396z"/>
                 </svg>
                 <div className="text-left">
                   <span className="block text-[10px] tracking-widest uppercase font-black leading-none text-white/80">
-                    GET IT ON
+                    {ON_PLAY_STORE ? "GET IT ON" : "COMING SOON TO"}
                   </span>
                   <span className="block text-xl font-black leading-tight text-white">
                     Google Play
                   </span>
                 </div>
-              </a>
+              </PlayLink>
             </div>
 
             {/* Trust Badges */}
