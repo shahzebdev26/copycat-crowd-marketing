@@ -1,5 +1,7 @@
 "use client";
 
+import { PlayLink } from "@/components/PlayLink";
+import { ON_PLAY_STORE } from "@/lib/site";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -58,17 +60,12 @@ export function Nav() {
         {/* Google Play CTA & Mobile Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
           {/* Google Play Download Button */}
-          <a
-            href="https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="game-btn game-btn-yellow btn-shine whitespace-nowrap shrink-0 py-1.5 px-2.5 sm:py-2 sm:px-5 text-xs sm:text-sm rounded-full flex items-center gap-1 sm:gap-2 shadow-[0_2px_0_#1d1340] sm:shadow-[0_3px_0_#1d1340]"
-          >
+          <PlayLink className="game-btn game-btn-yellow btn-shine whitespace-nowrap shrink-0 py-1.5 px-2.5 sm:py-2 sm:px-5 text-xs sm:text-sm rounded-full flex items-center gap-1 sm:gap-2 shadow-[0_2px_0_#1d1340] sm:shadow-[0_3px_0_#1d1340]">
             <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[#1d1340] shrink-0" viewBox="0 0 24 24">
               <path d="M3.609 1.814L13.792 12 3.61 22.186a2.038 2.038 0 0 1-.61-.926V2.74c0-.348.21-.664.61-.926zm11.396 11.397L17.5 14.62l-12.756 7.37a1.94 1.94 0 0 1-1.135.197l11.396-11.396zM18.87 13.23l2.846-1.644c.85-.49.85-1.282 0-1.772L18.87 8.17l-2.484 2.485 2.484 2.575zm-3.865-4.043L3.609 1.814a1.94 1.94 0 0 1 1.135.197L17.5 9.38l-2.495 2.407-1.396-1.396z"/>
             </svg>
-            <span className="whitespace-nowrap font-black text-[11px] sm:text-sm">Play Store</span>
-          </a>
+            <span className="whitespace-nowrap font-black text-[11px] sm:text-sm">{ON_PLAY_STORE ? "Play Store" : "Coming soon"}</span>
+          </PlayLink>
 
           {/* Mobile Menu Toggle Button */}
           <button

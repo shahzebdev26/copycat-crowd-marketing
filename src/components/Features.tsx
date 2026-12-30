@@ -1,3 +1,4 @@
+import { ON_PLAY_STORE } from "@/lib/site";
 import { Users, Coins, Trophy, ShieldCheck, Sparkles } from "lucide-react";
 
 export function Features() {
@@ -73,7 +74,7 @@ export function Features() {
               </div>
 
               <div className="mt-6 pt-4 border-t-2 border-[#1d1340]/10 flex items-center gap-2 text-xs font-bold text-[#1d1340]">
-                <span>✓ Available on Google Play for Android</span>
+                <span>{ON_PLAY_STORE ? "✓ Available on Google Play for Android" : "Coming soon to Android"}</span>
               </div>
             </div>
           ))}

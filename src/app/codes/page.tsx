@@ -1,5 +1,7 @@
 "use client";
 
+import { PlayLink } from "@/components/PlayLink";
+import { ON_PLAY_STORE } from "@/lib/site";
 import { useState } from "react";
 import confetti from "canvas-confetti";
 import Link from "next/link";
@@ -321,24 +323,21 @@ export default function CodesPage() {
           </svg>
         ))}
         <h2 className="text-3xl sm:text-5xl font-black mb-3 drop-shadow-[0_3px_0_rgba(0,0,0,0.3)]">
-          Ready to Claim Your Loot?
+          {ON_PLAY_STORE ? "Ready to Claim Your Loot?" : "Get Ready to Claim Your Loot!"}
         </h2>
         <p className="text-base sm:text-xl font-bold mb-8 text-sky-100 max-w-xl mx-auto drop-shadow-[0_1px_0_rgba(0,0,0,0.2)]">
-          Download Copycat Crowd on Google Play Store now and dive into hilarious multiplayer memory battles!
+          {ON_PLAY_STORE
+            ? "Download Copycat Crowd on Google Play Store now and dive into hilarious multiplayer memory battles!"
+            : "Copycat Crowd is coming soon to Google Play. Keep this page handy for the codes."}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="game-btn game-btn-yellow btn-breathe btn-shine text-base sm:text-lg py-3 px-8 rounded-full flex items-center gap-3 shadow-[0_4px_0_#1d1340]"
-          >
+          <PlayLink className="game-btn game-btn-yellow btn-breathe btn-shine text-base sm:text-lg py-3 px-8 rounded-full flex items-center gap-3 shadow-[0_4px_0_#1d1340]">
             <svg className="w-5 h-5 fill-[#1d1340] shrink-0" viewBox="0 0 24 24">
               <path d="M3.609 1.814L13.792 12 3.61 22.186a2.038 2.038 0 0 1-.61-.926V2.74c0-.348.21-.664.61-.926zm11.396 11.397L17.5 14.62l-12.756 7.37a1.94 1.94 0 0 1-1.135.197l11.396-11.396zM18.87 13.23l2.846-1.644c.85-.49.85-1.282 0-1.772L18.87 8.17l-2.484 2.485 2.484 2.575zm-3.865-4.043L3.609 1.814a1.94 1.94 0 0 1 1.135.197L17.5 9.38l-2.495 2.407-1.396-1.396z"/>
             </svg>
-            <span className="font-black">Download on Google Play</span>
-          </a>
+            <span className="font-black">{ON_PLAY_STORE ? "Download on Google Play" : "Coming soon to Google Play"}</span>
+          </PlayLink>
 
           <Link
             href="/"

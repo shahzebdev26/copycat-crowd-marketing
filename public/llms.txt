@@ -3,7 +3,8 @@
 > Copycat Crowd is a free 3D multiplayer party game for Android by TechSparks. One player is the Leader and records a sequence of moves; the other players watch the replay and copy the moves in the same order before time runs out. Up to 7 players per room. The player with the most points at the end of the match wins.
 
 ## Key facts
-- Platform: Android (Google Play): https://play.google.com/store/apps/details?id=com.hasan.copycatcrowd
+- Platform: Android
+- Status: coming soon; in testing, not on Google Play yet
 - Price: free to play; optional Crystal packs and a VIP monthly subscription
 - Players: up to 7 per room (you + 6 friends); private rooms with a room code, public rooms, bots fill empty seats
 - Gameplay: watch the Leader's moves (jump, spin, crouch, wave, lean, and more), then copy them in order. Copy time is 2.5 seconds plus 1.3 seconds per move. A wrong move knocks you out of the round.
